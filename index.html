@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSVNest Lite — Upload • Preview • Export</title>
+  <meta name="description" content="Simple CSV web app: upload, preview, filter, sort, and export CSV/JSON — all offline.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"></path>
+      </svg>
+      <span>CSVNest <em>Lite</em></span>
+    </div>
+    <nav class="actions">
+      <label class="btn btn-file">
+        <input id="fileInput" type="file" accept=".csv,text/csv,.tsv,.txt" hidden>
+        ফাইল আপলোড
+      </label>
+      <button id="btnSample" class="btn ghost">ডেমো ডেটা</button>
+      <button id="btnClear" class="btn danger">ক্লিয়ার</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel dropzone" id="dropzone">
+      <div class="dz-inner">
+        <h2>CSV আপলোড করুন</h2>
+        <p>ফাইল টেনে এনে ছাড়ুন বা উপরের <b>ফাইল আপলোড</b> বাটনটি চাপুন।</p>
+        <p class="hint">সমর্থিত: CSV, TSV, TXT • সবকিছু ব্রাউজারেই প্রসেস হয় — কোনো সার্ভার লাগবে না।</p>
+      </div>
+    </section>
+
+    <section id="controls" class="panel controls hidden">
+      <div class="row">
+        <div class="group">
+          <label>ডিলিমিটার</label>
+          <select id="delimiter">
+            <option value="auto">Auto</option>
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="\t">Tab</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+        </div>
+        <div class="group">
+          <label>হেডার</label>
+          <select id="hasHeader">
+            <option value="yes">Yes (প্রথম লাইন কলাম শিরোনাম)</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+        <div class="group">
+          <label>প্রতি পেইজে</label>
+          <select id="pageSize">
+            <option>25</option>
+            <option selected>50</option>
+            <option>100</option>
+            <option>200</option>
+          </select>
+        </div>
+        <div class="group grow">
+          <label>ফিল্টার</label>
+          <input id="filterInput" type="text" placeholder="যেকোনো টেক্সট দিয়ে সার্চ করুন...">
+        </div>
+        <div class="group export">
+          <label>এক্সপোর্ট</label>
+          <div class="export-buttons">
+            <button id="exportCSV" class="btn small">CSV</button>
+            <button id="exportJSON" class="btn small">JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="row row-helpers">
+        <button id="btnTrim" class="btn small ghost">Trim Cells</button>
+        <button id="btnDropEmpty" class="btn small ghost">Drop Empty Rows</button>
+        <button id="btnColumns" class="btn small">Columns…</button>
+        <span id="meta" class="meta"></span>
+      </div>
+    </section>
+
+    <section id="tableWrap" class="panel table-wrap hidden">
+      <div id="tableContainer"></div>
+      <div class="pager">
+        <button id="prevPage" class="btn small">&larr; Prev</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" class="btn small">Next &rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Column chooser modal -->
+  <dialog id="colDialog">
+    <form method="dialog" class="modal">
+      <h3>কলাম সিলেক্ট করুন</h3>
+      <div id="colList" class="col-list"></div>
+      <div class="modal-actions">
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button id="applyCols" value="default" class="btn">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <span>Built as a lightweight, offline alternative to csvnest.com — কোনো সার্ভার ছাড়াই কাজ করে।</span>
+    <a href="README.md" target="_blank" rel="noopener">ডকুমেন্টেশন</a>
+  </footer>
+
+  <script src="assets/csv.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
